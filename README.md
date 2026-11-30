@@ -108,7 +108,7 @@ Para mejorar la mantenibilidad, se creó la utilidad reutilizable:
 
 Esta función centraliza el formato monetario mediante `Intl.NumberFormat`, evitando repetir lógica y facilitando futuros cambios.
 
-Luego de la modificación se verificó que el proyecto compilara correctamente y que las pruebas automatizadas continuaran aprobándose.
+Para comprobar que no hubo regresiones se ejecutaron `npm run build` (compila sin errores de TypeScript) y `npm run test:run` (las pruebas automatizadas continúan aprobándose), y se verificó manualmente que los precios del listado y de la página de detalle se muestran con el mismo formato que antes (por ejemplo, `US$ 1.715,01`).
 
 ## Despliegue
 
@@ -121,3 +121,11 @@ El proyecto utiliza integración con GitHub para mantener el despliegue actualiz
 ## Variables de entorno
 
 La configuración actual del proyecto no requiere variables de entorno para su ejecución.
+
+## Verificación final
+
+- **Pruebas ejecutadas:** `npm run test:run` — 3 archivos y 8 pruebas aprobadas.
+- **Build generado correctamente:** `npm run build` sin errores.
+- **Preview comprobado:** `npm run preview` — la aplicación carga, consulta los datos, navega al detalle y conserva los favoritos.
+- **Despliegue realizado:** https://pulso-abierto-react-three.vercel.app
+- **Fecha de verificación:** 30/11/2026
